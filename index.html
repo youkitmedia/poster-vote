@@ -986,20 +986,21 @@ window.selRank=function(i){curRankIdx=i;renderResultRight();};
 
 // ── 초기 로드 ─────────────────────────────────────────
 updateSessionBanner();
-const saved=localStorage.getItem('fbCfg');
-if(saved){
-  try{
-    const cfg=JSON.parse(saved);
-    document.getElementById('cfg-apiKey').value=cfg.apiKey||'';
-    document.getElementById('cfg-authDomain').value=cfg.authDomain||'';
-    document.getElementById('cfg-dbUrl').value=cfg.databaseURL||'';
-    document.getElementById('cfg-bucket').value=cfg.storageBucket||'';
-    document.getElementById('cfg-projectId').value=cfg.projectId||'';
-    window.initFirebase();
-  }catch(e){document.getElementById('setupOverlay').style.display='flex';}
-} else {
-  document.getElementById('setupOverlay').style.display='flex';
-}
+
+// ★ Firebase 설정값 하드코딩 — 모든 기기에서 설정 화면 없이 자동 연결
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyDa9BHqxYcG1rtVQryFkx7qZ3xnltbA2OM",
+  authDomain: "poster-vote-e4198.firebaseapp.com",
+  databaseURL: "https://poster-vote-e4198-default-rtdb.asia-southeast1.firebasedatabase.app",
+  storageBucket: "poster-vote-e4198.firebasestorage.app",
+  projectId: "poster-vote-e4198",
+};
+document.getElementById('cfg-apiKey').value=FIREBASE_CONFIG.apiKey;
+document.getElementById('cfg-authDomain').value=FIREBASE_CONFIG.authDomain;
+document.getElementById('cfg-dbUrl').value=FIREBASE_CONFIG.databaseURL;
+document.getElementById('cfg-bucket').value=FIREBASE_CONFIG.storageBucket;
+document.getElementById('cfg-projectId').value=FIREBASE_CONFIG.projectId;
+window.initFirebase();
 refreshVoteTab();
 </script>
 </body>
