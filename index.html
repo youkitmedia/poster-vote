@@ -15,16 +15,23 @@ body{background:#0f0f0f;color:#f0f0f0;overflow:hidden}
   --gold:#c9a84c;--gold-bg:rgba(201,168,76,0.10);--gold-bd:rgba(201,168,76,0.30);
   --green:#4ade80;--green-bg:rgba(74,222,128,0.08);--green-bd:rgba(74,222,128,0.2);
   --red:#f87171;--red-bg:rgba(248,113,113,0.08);
+  --blue:#60a5fa;--blue-bg:rgba(96,165,250,0.08);--blue-bd:rgba(96,165,250,0.3);
 }
-/* ── 네비 ── */
-.topnav{position:fixed;top:0;left:0;right:0;z-index:200;background:var(--bg2);border-bottom:1px solid var(--border);padding:0 24px;display:flex;align-items:center;justify-content:space-between;height:52px}
-.logo{font-size:14px;font-weight:600;color:var(--text);display:flex;align-items:center;gap:8px}
+.topnav{position:fixed;top:0;left:0;right:0;z-index:200;background:var(--bg2);border-bottom:1px solid var(--border);padding:0 16px;display:flex;align-items:center;justify-content:space-between;height:52px;gap:12px}
+.logo{font-size:14px;font-weight:600;color:var(--text);display:flex;align-items:center;gap:8px;flex-shrink:0}
 .logo-dot{width:7px;height:7px;border-radius:50%;background:var(--gold)}
 .nav-tabs{display:flex;gap:2px}
-.ntab{padding:6px 16px;font-size:13px;border:none;background:transparent;color:var(--text3);cursor:pointer;border-radius:8px;transition:all .15s;font-family:inherit}
+.ntab{padding:6px 14px;font-size:13px;border:none;background:transparent;color:var(--text3);cursor:pointer;border-radius:8px;transition:all .15s;font-family:inherit}
 .ntab:hover{color:var(--text2);background:var(--bg3)}
 .ntab.on{color:var(--text);background:var(--bg3)}
-.status-pill{display:flex;align-items:center;gap:6px;padding:5px 13px;border-radius:20px;font-size:12px;font-weight:500}
+/* 세션 탭 */
+.session-tabs{display:flex;gap:3px;background:var(--bg3);padding:3px;border-radius:8px}
+.stab{padding:4px 12px;font-size:12px;font-weight:500;border:none;background:transparent;color:var(--text3);cursor:pointer;border-radius:6px;transition:all .15s;font-family:inherit;white-space:nowrap}
+.stab:hover{color:var(--text2)}
+.stab.on{background:var(--bg2);color:var(--text);border:1px solid var(--border2)}
+.stab.s1.on{color:#60a5fa}
+.stab.s2.on{color:var(--gold)}
+.status-pill{display:flex;align-items:center;gap:6px;padding:5px 11px;border-radius:20px;font-size:12px;font-weight:500;flex-shrink:0}
 .pill-wait{background:var(--bg3);color:var(--text3);border:1px solid var(--border2)}
 .pill-open{background:var(--green-bg);color:var(--green);border:1px solid var(--green-bd)}
 .pill-done{background:var(--gold-bg);color:var(--gold);border:1px solid var(--gold-bd)}
@@ -32,7 +39,7 @@ body{background:#0f0f0f;color:#f0f0f0;overflow:hidden}
 .screen{display:none;height:calc(100vh - 52px);margin-top:52px;overflow:hidden}
 .screen.on{display:block}
 
-/* ── Firebase 설정 오버레이 ── */
+/* Firebase 설정 */
 .setup-overlay{position:fixed;inset:0;z-index:600;background:rgba(0,0,0,.92);display:flex;align-items:center;justify-content:center;overflow-y:auto}
 .setup-card{background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:36px;width:500px;max-width:95vw}
 .setup-card h2{font-size:18px;font-weight:600;color:var(--text);margin-bottom:6px}
@@ -44,9 +51,7 @@ body{background:#0f0f0f;color:#f0f0f0;overflow:hidden}
 .setup-input::placeholder{color:var(--text3)}
 .setup-err{font-size:12px;color:var(--red);margin-top:8px;min-height:18px}
 .setup-link{font-size:12px;color:var(--gold);text-decoration:none}
-.setup-link:hover{text-decoration:underline}
-
-/* ── 비밀번호 오버레이 ── */
+/* 비밀번호 */
 .pw-overlay{position:fixed;inset:0;z-index:500;background:rgba(0,0,0,.85);display:flex;align-items:center;justify-content:center}
 .pw-card{background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:40px;width:340px;text-align:center}
 .pw-card h2{font-size:18px;font-weight:600;color:var(--text);margin-bottom:6px}
@@ -54,44 +59,52 @@ body{background:#0f0f0f;color:#f0f0f0;overflow:hidden}
 .pw-input{width:100%;background:var(--bg3);border:1px solid var(--border2);border-radius:8px;padding:12px;font-size:20px;color:var(--text);outline:none;text-align:center;font-family:inherit;letter-spacing:.25em;margin-bottom:12px}
 .pw-input:focus{border-color:var(--border3)}
 .pw-err{font-size:12px;color:var(--red);min-height:18px;margin-bottom:8px}
-
-/* ── 공통 버튼 ── */
+/* 버튼 */
 .btn{padding:9px 18px;border-radius:8px;border:1px solid var(--border2);background:transparent;color:var(--text2);font-size:13px;font-weight:500;cursor:pointer;transition:all .15s;font-family:inherit;display:inline-flex;align-items:center;gap:6px}
 .btn:hover{background:var(--bg3);color:var(--text)}
 .btn-primary{background:var(--text);color:#000;border-color:var(--text)}
 .btn-primary:hover{opacity:.88;background:var(--text)}
 .btn-gold{background:var(--gold-bg);color:var(--gold);border-color:var(--gold-bd)}
 .btn-gold:hover{opacity:.85}
+.btn-blue{background:var(--blue-bg);color:var(--blue);border-color:var(--blue-bd)}
+.btn-blue:hover{opacity:.85}
 .btn-danger{color:var(--red);border-color:rgba(248,113,113,.3)}
 .btn-danger:hover{background:var(--red-bg)}
 .btn-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-
-/* ── 교수자 ── */
-.admin-scroll{height:100%;overflow-y:auto;padding:28px 24px}
-.admin-wrap{max-width:720px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
-.acard{background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:22px}
+/* 교수자 */
+.admin-scroll{height:100%;overflow-y:auto;padding:24px}
+.admin-wrap{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+.acard{background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:20px}
 .acard h2{font-size:15px;font-weight:600;color:var(--text);margin-bottom:4px}
-.acard p{font-size:12px;color:var(--text2);margin-bottom:14px;line-height:1.6}
+.acard p{font-size:12px;color:var(--text2);margin-bottom:12px;line-height:1.6}
 .acard p b{color:var(--text)}
-.upload-zone{border:2px dashed var(--border2);border-radius:10px;padding:24px;text-align:center;cursor:pointer;transition:all .15s}
+/* 세션 배너 */
+.session-banner{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:10px;font-size:13px;font-weight:500;margin-bottom:14px}
+.s1-banner{background:var(--blue-bg);color:var(--blue);border:1px solid var(--blue-bd)}
+.s2-banner{background:var(--gold-bg);color:var(--gold);border:1px solid var(--gold-bd)}
+/* 업로드 */
+.upload-zone{border:2px dashed var(--border2);border-radius:10px;padding:20px;text-align:center;cursor:pointer;transition:all .15s}
 .upload-zone:hover{border-color:var(--border3);background:rgba(255,255,255,.02)}
-.upload-zone svg{width:28px;height:28px;color:var(--text3);display:block;margin:0 auto 8px}
+.upload-zone svg{width:26px;height:26px;color:var(--text3);display:block;margin:0 auto 8px}
 .upload-zone p{font-size:13px;color:var(--text2)}
 .upload-zone small{font-size:11px;color:var(--text3);display:block;margin-top:4px}
-.upload-progress{margin-top:12px;display:none}
+.upload-hint{background:var(--bg3);border:1px solid var(--border2);border-radius:8px;padding:10px 14px;font-size:12px;color:var(--text2);margin-bottom:10px;line-height:1.7}
+.upload-hint b{color:var(--text)}
+.upload-hint code{background:var(--bg4);padding:1px 5px;border-radius:4px;color:var(--gold);font-size:11px}
+.upload-progress{margin-top:10px;display:none}
 .upload-bar-wrap{height:4px;background:var(--border2);border-radius:2px;overflow:hidden;margin-top:6px}
 .upload-bar{height:100%;background:var(--gold);transition:width .2s;border-radius:2px;width:0%}
-.preview-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px;margin-top:14px}
+.preview-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px;margin-top:12px}
 .preview-item{position:relative;border-radius:8px;overflow:hidden;border:1px solid var(--border2);background:var(--bg3)}
 .preview-item img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block}
 .pi-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.88) 0%,transparent 55%);display:flex;flex-direction:column;justify-content:flex-end;padding:8px}
-.pi-num{font-size:11px;font-weight:700;color:#fff}
+.pi-num{font-size:10px;font-weight:700;color:#fff}
+.pi-sid{font-size:10px;color:rgba(255,255,255,.7);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pi-del{position:absolute;top:5px;right:5px;width:20px;height:20px;border-radius:4px;background:rgba(0,0,0,.7);border:none;color:#fff;font-size:12px;cursor:pointer;display:flex;align-items:center;justify-content:center}
-.pi-sid-input{width:100%;background:transparent;border:none;border-bottom:1px solid rgba(255,255,255,.2);outline:none;color:rgba(255,255,255,.85);font-size:10px;font-family:inherit;padding:2px 0;margin-top:4px}
-.pi-sid-input::placeholder{color:rgba(255,255,255,.3)}
 .pi-uploading{position:absolute;inset:0;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--text2)}
+/* 제어 */
 .ctrl-badge{display:inline-flex;align-items:center;gap:5px;padding:5px 12px;border-radius:20px;font-size:12px;font-weight:500}
-.notice{background:var(--bg3);border:1px solid var(--border2);border-radius:8px;padding:12px 14px;font-size:12px;color:var(--text2);line-height:1.7}
+.notice{background:var(--bg3);border:1px solid var(--border2);border-radius:8px;padding:11px 14px;font-size:12px;color:var(--text2);line-height:1.7}
 .notice b{color:var(--text)}
 .result-table{width:100%;border-collapse:collapse;font-size:12px;margin-top:10px}
 .result-table th{background:var(--bg3);color:var(--text2);padding:7px 10px;text-align:left;border:1px solid var(--border2);font-weight:500}
@@ -100,9 +113,9 @@ body{background:#0f0f0f;color:#f0f0f0;overflow:hidden}
 .fb-status{display:flex;align-items:center;gap:8px;font-size:12px;padding:8px 12px;border-radius:8px;background:var(--bg3);border:1px solid var(--border2)}
 .fb-dot{width:8px;height:8px;border-radius:50%;background:var(--text3);flex-shrink:0}
 .fb-dot.connected{background:var(--green)}
-.fb-dot.error{background:var(--red)}
-
-/* ── 공통 센터 ── */
+.live-badge{display:inline-flex;align-items:center;gap:5px;font-size:11px;color:var(--green);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+/* 센터 */
 .center-wrap{height:100%;display:flex;align-items:center;justify-content:center}
 .auth-card{background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:36px;max-width:400px;width:90%;text-align:center}
 .auth-card svg{width:44px;height:44px;color:var(--text3);display:block;margin:0 auto 14px}
@@ -111,8 +124,7 @@ body{background:#0f0f0f;color:#f0f0f0;overflow:hidden}
 .input{width:100%;background:var(--bg3);border:1px solid var(--border2);border-radius:8px;padding:12px 14px;font-size:14px;color:var(--text);outline:none;transition:border-color .15s;font-family:inherit;text-align:center;margin-bottom:12px}
 .input:focus{border-color:var(--border3)}
 .input::placeholder{color:var(--text3)}
-
-/* ── 투표 레이아웃 ── */
+/* 투표 */
 .vote-layout{display:grid;grid-template-columns:1fr 290px;height:100%}
 .poster-side{background:var(--bg);display:flex;height:100%;position:relative;overflow:hidden}
 .poster-img-wrap{position:relative;flex:1;display:flex;align-items:center;justify-content:center;padding:0 0 10px 0;overflow:hidden}
@@ -121,7 +133,6 @@ body{background:#0f0f0f;color:#f0f0f0;overflow:hidden}
 .mine-tag{position:absolute;top:12px;left:12px;background:rgba(0,0,0,.78);border:1px solid var(--border2);border-radius:6px;padding:4px 10px;font-size:12px;color:var(--text2)}
 .poster-placeholder{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;width:100%;height:100%}
 .pnum-big{font-size:72px;font-weight:600;color:var(--text3);letter-spacing:-.03em}
-/* 세로 페이지네이션 */
 .pagination-bar{width:56px;background:var(--bg2);border-left:1px solid var(--border);display:flex;flex-direction:column;align-items:center;padding:12px 0;gap:4px;overflow-y:auto;flex-shrink:0}
 .pagination-bar::-webkit-scrollbar{width:0}
 .pg-arrow{width:36px;height:36px;border-radius:8px;border:1px solid var(--border2);background:transparent;color:var(--text2);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:16px;transition:all .15s;flex-shrink:0;font-family:inherit}
@@ -141,16 +152,14 @@ body{background:#0f0f0f;color:#f0f0f0;overflow:hidden}
 .th-no-img{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:9px;color:var(--text3);font-weight:600}
 .th-label{position:absolute;bottom:1px;left:0;right:0;text-align:center;font-size:7px;color:rgba(255,255,255,.7);font-weight:700;text-shadow:0 1px 2px rgba(0,0,0,.9)}
 .pg-counter{font-size:10px;color:var(--text3);text-align:center;margin-top:2px;flex-shrink:0;line-height:1.4}
-
-/* ── 평가 패널 ── */
 .eval-side{background:var(--bg2);border-left:1px solid var(--border);display:flex;flex-direction:column;height:100%;overflow:hidden}
-.eval-top{padding:20px 20px 14px;border-bottom:1px solid var(--border);flex-shrink:0}
+.eval-top{padding:18px 18px 12px;border-bottom:1px solid var(--border);flex-shrink:0}
 .eval-top h2{font-size:15px;font-weight:600;color:var(--text);margin-bottom:3px}
 .eval-top p{font-size:12px;color:var(--text2);line-height:1.6}
-.slots-area{padding:16px 18px;display:flex;flex-direction:column;gap:10px;flex:1;overflow-y:auto}
+.slots-area{padding:14px 16px;display:flex;flex-direction:column;gap:10px;flex:1;overflow-y:auto}
 .slot-card{background:var(--bg3);border:1px solid var(--border2);border-radius:12px;overflow:hidden;transition:border-color .15s}
 .slot-card.active{border-color:var(--gold-bd);background:var(--bg4)}
-.slot-head{display:flex;align-items:center;gap:10px;padding:12px 14px}
+.slot-head{display:flex;align-items:center;gap:10px;padding:11px 13px}
 .slot-num{width:26px;height:26px;border-radius:50%;border:1.5px solid var(--border3);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--text3);flex-shrink:0}
 .slot-card.active .slot-num{background:var(--gold);border-color:var(--gold);color:#000}
 .slot-meta{flex:1;min-width:0}
@@ -160,22 +169,20 @@ body{background:#0f0f0f;color:#f0f0f0;overflow:hidden}
 .slot-card.active .slot-sub{color:rgba(201,168,76,.5)}
 .slot-del{width:24px;height:24px;border-radius:6px;border:none;background:transparent;color:var(--text3);cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center;transition:all .15s;flex-shrink:0}
 .slot-del:hover{background:rgba(248,113,113,.12);color:var(--red)}
-.slot-pick-btn{display:flex;align-items:center;gap:6px;margin:0 14px 12px;padding:8px 12px;border-radius:8px;border:1px dashed var(--border2);cursor:pointer;font-size:12px;color:var(--text3);background:transparent;transition:all .15s;font-family:inherit;width:calc(100% - 28px)}
+.slot-pick-btn{display:flex;align-items:center;gap:6px;margin:0 13px 11px;padding:8px 12px;border-radius:8px;border:1px dashed var(--border2);cursor:pointer;font-size:12px;color:var(--text3);background:transparent;transition:all .15s;font-family:inherit;width:calc(100% - 26px)}
 .slot-pick-btn:hover{border-color:var(--gold-bd);color:var(--gold)}
-.slot-comment-wrap{padding:0 14px 12px;display:none}
+.slot-comment-wrap{padding:0 13px 11px;display:none}
 .slot-card.active .slot-comment-wrap{display:block}
 .comment-input{width:100%;background:var(--bg);border:1px solid var(--border2);border-radius:8px;padding:9px 12px;font-size:12px;color:var(--text);outline:none;resize:none;height:54px;font-family:inherit;line-height:1.5;transition:border-color .15s}
 .comment-input:focus{border-color:var(--border3)}
 .comment-input::placeholder{color:var(--text3)}
-.eval-bottom{padding:14px 18px 18px;border-top:1px solid var(--border);flex-shrink:0}
+.eval-bottom{padding:12px 16px 16px;border-top:1px solid var(--border);flex-shrink:0}
 .progress-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
 .progress-label{font-size:12px;color:var(--text3)}
 .progress-val{font-size:12px;font-weight:700;color:var(--gold)}
 .sub-btn{width:100%;padding:12px;border-radius:9px;border:none;background:var(--text);color:#000;font-size:14px;font-weight:700;cursor:pointer;transition:opacity .15s;font-family:inherit}
 .sub-btn:hover{opacity:.88}
 .sub-btn:disabled{opacity:.25;cursor:default}
-
-/* ── 완료 ── */
 .done-card{background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:36px;max-width:420px;width:90%;text-align:center}
 .done-card svg{width:48px;height:48px;color:var(--green);display:block;margin:0 auto 16px}
 .done-card h2{font-size:20px;font-weight:600;color:var(--text);margin-bottom:8px}
@@ -184,8 +191,7 @@ body{background:#0f0f0f;color:#f0f0f0;overflow:hidden}
 .pick-summary-item{background:var(--bg3);border:1px solid var(--border2);border-radius:8px;padding:10px 12px}
 .ps-title{font-size:12px;font-weight:600;color:var(--gold)}
 .ps-comment{font-size:11px;color:var(--text2);margin-top:3px;line-height:1.5}
-
-/* ── 결과 ── */
+/* 결과 */
 .result-layout{display:grid;grid-template-columns:220px 1fr;height:100%}
 .result-left{background:var(--bg2);border-right:1px solid var(--border);padding:18px 14px;display:flex;flex-direction:column;gap:4px;overflow-y:auto}
 .rl-title{font-size:10px;color:var(--text3);letter-spacing:.08em;margin-bottom:8px;text-transform:uppercase}
@@ -222,25 +228,19 @@ body{background:#0f0f0f;color:#f0f0f0;overflow:hidden}
 .total-work{font-size:20px;font-weight:700;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.9);word-break:break-all}
 .total-desc{font-size:11px;color:rgba(255,255,255,.5)}
 .total-badge{display:inline-flex;align-items:center;gap:5px;padding:6px 14px;border-radius:20px;font-size:14px;font-weight:700;background:var(--gold-bg);color:var(--gold);border:1px solid var(--gold-bd);backdrop-filter:blur(4px)}
-/* 실시간 뱃지 */
-.live-badge{display:inline-flex;align-items:center;gap:5px;font-size:11px;color:var(--green);animation:pulse 2s infinite}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
 </style>
 </head>
 <body>
 
-<!-- ══ Firebase 설정 오버레이 ══ -->
+<!-- Firebase 설정 -->
 <div class="setup-overlay" id="setupOverlay">
   <div class="setup-card">
     <h2>🔧 Firebase 연결 설정</h2>
-    <p>
-      <a class="setup-link" href="https://console.firebase.google.com" target="_blank">Firebase 콘솔 →</a> 에서 프로젝트를 만들고 아래 값을 입력하세요.<br>
-      <b>프로젝트 설정 → 웹 앱 추가</b>에서 확인할 수 있어요. 입력값은 브라우저에 저장돼요.
-    </p>
+    <p><a class="setup-link" href="https://console.firebase.google.com" target="_blank">Firebase 콘솔 →</a> 프로젝트 설정 → 웹 앱 추가에서 아래 값을 확인하세요. 입력값은 브라우저에 저장돼요.</p>
     <div class="setup-field"><label>API Key</label><input class="setup-input" id="cfg-apiKey" placeholder="AIzaSy..."></div>
     <div class="setup-field"><label>Auth Domain</label><input class="setup-input" id="cfg-authDomain" placeholder="your-app.firebaseapp.com"></div>
     <div class="setup-field"><label>Database URL</label><input class="setup-input" id="cfg-dbUrl" placeholder="https://your-app-default-rtdb.firebaseio.com"></div>
-    <div class="setup-field"><label>Storage Bucket</label><input class="setup-input" id="cfg-bucket" placeholder="your-app.appspot.com"></div>
+    <div class="setup-field"><label>Storage Bucket</label><input class="setup-input" id="cfg-bucket" placeholder="your-app.firebasestorage.app"></div>
     <div class="setup-field"><label>Project ID</label><input class="setup-input" id="cfg-projectId" placeholder="your-app"></div>
     <div class="setup-err" id="setupErr"></div>
     <div class="btn-row" style="margin-top:4px">
@@ -250,7 +250,7 @@ body{background:#0f0f0f;color:#f0f0f0;overflow:hidden}
   </div>
 </div>
 
-<!-- ══ 비밀번호 오버레이 ══ -->
+<!-- 비밀번호 -->
 <div class="pw-overlay" id="pwOverlay" style="display:none">
   <div class="pw-card">
     <h2>교수자 인증</h2>
@@ -262,7 +262,7 @@ body{background:#0f0f0f;color:#f0f0f0;overflow:hidden}
   </div>
 </div>
 
-<!-- ══ 네비 ══ -->
+<!-- 네비 -->
 <div class="topnav">
   <div class="logo"><span class="logo-dot"></span>포스터 동료평가</div>
   <div class="nav-tabs">
@@ -270,33 +270,45 @@ body{background:#0f0f0f;color:#f0f0f0;overflow:hidden}
     <button class="ntab on" id="tab-vote" onclick="switchTab('vote',this)">학생 투표</button>
     <button class="ntab" id="tab-result" onclick="switchTab('result',this)">결과</button>
   </div>
+  <!-- 세션 전환 탭 -->
+  <div class="session-tabs">
+    <button class="stab s1 on" id="stab-1" onclick="switchSession(1)">오전반</button>
+    <button class="stab s2" id="stab-2" onclick="switchSession(2)">오후반</button>
+  </div>
   <div class="status-pill pill-wait" id="statusPill">
     <span class="sdot" style="background:var(--text3)" id="statusDot"></span>
     <span id="statusText">대기 중</span>
   </div>
 </div>
 
-<!-- ══ 교수자 ══ -->
+<!-- 교수자 -->
 <div class="screen" id="s-admin">
   <div class="admin-scroll">
     <div class="admin-wrap">
 
       <div class="acard">
         <h2>Firebase 연결 상태</h2>
-        <p>현재 Firebase 연결 상태를 확인하고 설정을 변경할 수 있어요.</p>
-        <div class="fb-status" id="fbStatus">
+        <div class="fb-status" id="fbStatus" style="margin-bottom:0">
           <div class="fb-dot" id="fbDot"></div>
           <span id="fbStatusText">연결 확인 중...</span>
+          <span class="live-badge" id="liveBadge" style="display:none;margin-left:8px">● 실시간</span>
           <button class="btn" style="margin-left:auto;padding:5px 12px;font-size:12px" onclick="document.getElementById('setupOverlay').style.display='flex'">설정 변경</button>
         </div>
       </div>
 
       <div class="acard">
-        <h2>포스터 업로드 &amp; 학번 매칭</h2>
-        <p>이미지를 업로드하면 <b>Firebase Storage</b>에 저장돼요. 각 작품 아래 <b>학번을 입력</b>하면 본인 작품이 자동 제외돼요.</p>
-        <div class="upload-zone" id="uploadZone" onclick="document.getElementById('fileInput').click()">
+        <h2>포스터 업로드 &amp; 학번 자동 인식</h2>
+        <div class="upload-hint">
+          <b>파일명을 학번으로 저장하면 자동 인식돼요</b><br>
+          예: <code>22515718.jpg</code> → 학번 22515718 자동 매칭<br>
+          일반 파일명도 업로드 가능 (학번은 수동 입력)
+        </div>
+        <div class="session-banner" id="uploadBanner">
+          <span id="uploadBannerText"></span>
+        </div>
+        <div class="upload-zone" onclick="document.getElementById('fileInput').click()">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M16 12l-4-4-4 4M12 8v8"/></svg>
-          <p>클릭하여 이미지 선택 (jpg, png 다중 선택 가능)</p>
+          <p>클릭하여 이미지 선택 (jpg, png 다중 선택)</p>
           <small>Firebase Storage에 자동 업로드 · 모든 기기에서 동일하게 보여요</small>
         </div>
         <input type="file" id="fileInput" accept="image/*" multiple style="display:none" onchange="handleFiles(this.files)">
@@ -309,22 +321,25 @@ body{background:#0f0f0f;color:#f0f0f0;overflow:hidden}
 
       <div class="acard">
         <h2>투표 제어</h2>
-        <p>투표 시작/종료와 결과 공개는 <b>실시간으로 모든 접속자에게 반영</b>돼요.</p>
-        <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px">
+        <p>투표 시작/종료/결과 공개는 <b>실시간으로 모든 접속자에게 반영</b>돼요.</p>
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px">
           <span class="ctrl-badge" id="ctrlBadge" style="background:var(--bg3);color:var(--text3);border:1px solid var(--border2)">🔒 대기 중</span>
           <span id="voterCountBadge" style="font-size:12px;color:var(--text3)">참여자 0명</span>
-          <span class="live-badge" id="liveBadge" style="display:none">● 실시간 연결됨</span>
         </div>
         <div class="btn-row">
           <button class="btn btn-primary" id="voteToggleBtn" onclick="toggleVote()">투표 시작</button>
           <button class="btn btn-gold" id="revealBtn" onclick="revealResults()" style="display:none">결과 공개 🎉</button>
+          <button class="btn btn-blue" onclick="resetVotesOnly()">투표만 초기화</button>
           <button class="btn btn-danger" onclick="resetAll()">전체 초기화</button>
+        </div>
+        <div class="notice" style="margin-top:12px">
+          <b>투표만 초기화</b> — 이미지·학번은 유지, 투표 데이터만 삭제 (테스트 후 재투표 시 사용)<br>
+          <b>전체 초기화</b> — 투표 데이터 + 포스터 목록 모두 삭제
         </div>
       </div>
 
       <div class="acard">
-        <h2>전체 결과 확인 &amp; 다운로드</h2>
-        <p>실시간으로 업데이트되는 전체 득표 현황이에요.</p>
+        <h2>전체 결과 &amp; 다운로드</h2>
         <div class="btn-row" style="margin-top:0;margin-bottom:12px">
           <button class="btn" onclick="downloadResult('md')">MD 다운로드</button>
           <button class="btn" onclick="downloadResult('txt')">TXT 다운로드</button>
@@ -341,7 +356,7 @@ body{background:#0f0f0f;color:#f0f0f0;overflow:hidden}
   </div>
 </div>
 
-<!-- ══ 학생 투표 ══ -->
+<!-- 학생 투표 -->
 <div class="screen on" id="s-vote">
   <div id="voteClosed" class="center-wrap" style="display:none">
     <div class="auth-card">
@@ -366,7 +381,7 @@ body{background:#0f0f0f;color:#f0f0f0;overflow:hidden}
           <div class="poster-placeholder" id="posterPlaceholder"><span class="pnum-big" id="pnumBig">01</span></div>
           <div class="mine-tag" id="mineTag" style="display:none">내 작품</div>
         </div>
-        <div class="pagination-bar" id="paginationBar">
+        <div class="pagination-bar">
           <button class="pg-arrow off" id="prevBtn" onclick="movePoster(-1)">&#8593;</button>
           <div class="pg-divider"></div>
           <div class="thumb-strip-v" id="thumbStrip"></div>
@@ -414,7 +429,7 @@ body{background:#0f0f0f;color:#f0f0f0;overflow:hidden}
   </div>
 </div>
 
-<!-- ══ 결과 ══ -->
+<!-- 결과 -->
 <div class="screen" id="s-result">
   <div id="resultLocked" class="center-wrap">
     <div class="auth-card">
@@ -428,8 +443,7 @@ body{background:#0f0f0f;color:#f0f0f0;overflow:hidden}
       <div class="result-left">
         <div class="rl-title">득표 순위</div>
         <button class="rb on" id="rb-rank" onclick="selResult('rank',this)">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13.5h4.5v7H3zM9.75 8.25h4.5v12.25h-4.5zM16.5 3.75H21v17h-4.5z"/></svg>
-          순위 보기
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13.5h4.5v7H3zM9.75 8.25h4.5v12.25h-4.5zM16.5 3.75H21v17h-4.5z"/></svg>순위 보기
         </button>
         <div class="rank-btns" id="rankBtns">
           <button class="rsw on" id="rsw-0" onclick="selRank(0)">🥇 1위</button>
@@ -438,8 +452,7 @@ body{background:#0f0f0f;color:#f0f0f0;overflow:hidden}
         </div>
         <div class="rdiv"></div>
         <button class="rb gold" id="rb-total" onclick="selResult('total',this)">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M16.5 18.75h-9m9 0a3 3 0 013 3h-15a3 3 0 013-3m9 0v-4.5m-9 4.5v-4.5m0 0A5.25 5.25 0 013 8.25V6.75A.75.75 0 013.75 6h16.5a.75.75 0 01.75.75v1.5a5.25 5.25 0 01-5.25 5.25H9"/></svg>
-          종합 1위
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M16.5 18.75h-9m9 0a3 3 0 013 3h-15a3 3 0 013-3m9 0v-4.5m-9 4.5v-4.5m0 0A5.25 5.25 0 013 8.25V6.75A.75.75 0 013.75 6h16.5a.75.75 0 01.75.75v1.5a5.25 5.25 0 01-5.25 5.25H9"/></svg>종합 1위
         </button>
         <div class="stat-row">
           <div class="sbox"><div class="sv" id="rStatPosters">0</div><div class="sl">출품작</div></div>
@@ -447,22 +460,18 @@ body{background:#0f0f0f;color:#f0f0f0;overflow:hidden}
         </div>
       </div>
       <div class="result-right" id="resultRight">
-        <div class="r-img-wrap" id="rImgWrap">
-          <div class="r-img-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg><span>결과를 불러오는 중...</span></div>
-        </div>
+        <div class="r-img-wrap" id="rImgWrap"><div class="r-img-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg><span>결과를 불러오는 중...</span></div></div>
         <div class="r-overlay" id="rOverlay" style="display:none"></div>
       </div>
     </div>
   </div>
 </div>
 
-<!-- ══ Firebase SDK ══ -->
 <script type="module">
 import { initializeApp, getApps } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js';
 import { getDatabase, ref, set, get, onValue, remove, push } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js';
 import { getStorage, ref as sref, uploadBytes, getDownloadURL, deleteObject } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-storage.js';
 
-// ── 전역 상태 ─────────────────────────────────────────
 let db=null, storage=null;
 let posters=[], voteOpen=false, revealed=false, votes={};
 let myStudentId='', curPosterIdx=0;
@@ -470,78 +479,106 @@ let slots=[{posterId:null,comment:''},{posterId:null,comment:''},{posterId:null,
 let curResultMode='rank', curRankIdx=0;
 let adminAuthed=false;
 const ADMIN_PW='1120';
+// 현재 세션: 1=오전, 2=오후 (Firebase 경로 분리)
+let curSession=1;
 
-// ── Firebase 초기화 ───────────────────────────────────
+function sessionPath(sub){ return `session${curSession}/${sub}`; }
+function votePath(){ return `votes${curSession}`; }
+
+// ── Firebase ──────────────────────────────────────────
 window.initFirebase = async function(){
   const cfg={
-    apiKey: document.getElementById('cfg-apiKey').value.trim(),
-    authDomain: document.getElementById('cfg-authDomain').value.trim(),
-    databaseURL: document.getElementById('cfg-dbUrl').value.trim(),
-    storageBucket: document.getElementById('cfg-bucket').value.trim(),
-    projectId: document.getElementById('cfg-projectId').value.trim(),
+    apiKey:document.getElementById('cfg-apiKey').value.trim(),
+    authDomain:document.getElementById('cfg-authDomain').value.trim(),
+    databaseURL:document.getElementById('cfg-dbUrl').value.trim(),
+    storageBucket:document.getElementById('cfg-bucket').value.trim(),
+    projectId:document.getElementById('cfg-projectId').value.trim(),
   };
-  if(!cfg.apiKey||!cfg.databaseURL){
-    document.getElementById('setupErr').textContent='API Key와 Database URL은 필수예요';
-    return;
-  }
+  if(!cfg.apiKey||!cfg.databaseURL){document.getElementById('setupErr').textContent='API Key와 Database URL은 필수예요';return;}
   try{
     const apps=getApps();
     const app=apps.length?apps[0]:initializeApp(cfg);
-    db=getDatabase(app);
-    storage=getStorage(app);
+    db=getDatabase(app); storage=getStorage(app);
     localStorage.setItem('fbCfg',JSON.stringify(cfg));
     document.getElementById('setupOverlay').style.display='none';
-    updateFbStatus(true);
+    document.getElementById('fbDot').className='fb-dot connected';
+    document.getElementById('fbStatusText').textContent='Firebase 연결됨 ✓';
+    document.getElementById('liveBadge').style.display='inline-flex';
     startListeners();
-  }catch(e){
-    document.getElementById('setupErr').textContent='연결 실패: '+e.message;
-  }
+  }catch(e){document.getElementById('setupErr').textContent='연결 실패: '+e.message;}
 };
-
-window.clearSetup = function(){
+window.clearSetup=function(){
   localStorage.removeItem('fbCfg');
   ['cfg-apiKey','cfg-authDomain','cfg-dbUrl','cfg-bucket','cfg-projectId'].forEach(id=>document.getElementById(id).value='');
 };
 
-function updateFbStatus(ok){
-  document.getElementById('fbDot').className='fb-dot '+(ok?'connected':'error');
-  document.getElementById('fbStatusText').textContent=ok?'Firebase 연결됨 ✓':'연결 안됨';
-  document.getElementById('liveBadge').style.display=ok?'inline-flex':'none';
+// ── 세션 전환 ─────────────────────────────────────────
+window.switchSession = function(n){
+  curSession=n;
+  // 탭 UI
+  document.getElementById('stab-1').className='stab s1'+(n===1?' on':'');
+  document.getElementById('stab-2').className='stab s2'+(n===2?' on':'');
+  // 상태 초기화
+  posters=[];votes={};voteOpen=false;revealed=false;
+  myStudentId='';slots=[{posterId:null,comment:''},{posterId:null,comment:''},{posterId:null,comment:''}];
+  curPosterIdx=0;
+  // 배너
+  updateSessionBanner();
+  // 리스너 재연결
+  if(db) startListeners();
+  // 화면 갱신
+  refreshVoteTab();
+  document.getElementById('resultLocked').style.display='flex';
+  document.getElementById('resultOpen').style.display='none';
+  renderPreviews();
+  updateAdminUI();
+};
+
+function updateSessionBanner(){
+  const banner=document.getElementById('uploadBanner');
+  const txt=document.getElementById('uploadBannerText');
+  if(curSession===1){
+    banner.className='session-banner s1-banner';
+    txt.textContent='📘 현재 세션: 오전반 (session1)';
+  } else {
+    banner.className='session-banner s2-banner';
+    txt.textContent='📙 현재 세션: 오후반 (session2)';
+  }
 }
 
 // ── 실시간 리스너 ─────────────────────────────────────
+let unsubState=null, unsubPosters=null, unsubVotes=null;
 function startListeners(){
-  // 세션 상태 (voteOpen, revealed)
-  onValue(ref(db,'session/state'), snap=>{
+  // 기존 리스너 정리 (onValue는 unsubscribe 함수 반환)
+  if(unsubState) unsubState();
+  if(unsubPosters) unsubPosters();
+  if(unsubVotes) unsubVotes();
+
+  unsubState=onValue(ref(db,sessionPath('state')),snap=>{
     const s=snap.val()||{};
-    voteOpen=s.voteOpen||false;
-    revealed=s.revealed||false;
+    voteOpen=s.voteOpen||false; revealed=s.revealed||false;
     updateAdminUI();
-    // 학생 투표 탭 자동 갱신
-    const voteScreen=document.getElementById('s-vote');
-    if(voteScreen.classList.contains('on')) refreshVoteTab();
-    // 결과 자동 공개
+    if(document.getElementById('s-vote').classList.contains('on')) refreshVoteTab();
     if(revealed){
       document.getElementById('resultLocked').style.display='none';
       document.getElementById('resultOpen').style.display='block';
-      const resultScreen=document.getElementById('s-result');
-      if(resultScreen.classList.contains('on')) renderResultRight();
+      if(document.getElementById('s-result').classList.contains('on')) renderResultRight();
     } else {
       document.getElementById('resultLocked').style.display='flex';
       document.getElementById('resultOpen').style.display='none';
     }
   });
-  // 포스터 목록
-  onValue(ref(db,'session/posters'), snap=>{
+
+  unsubPosters=onValue(ref(db,sessionPath('posters')),snap=>{
     const data=snap.val();
-    if(data) posters=Object.values(data).sort((a,b)=>a.id-b.id);
-    else posters=[];
+    posters=data?Object.values(data).sort((a,b)=>a.order-b.order):[];
     renderPreviews();
     if(document.getElementById('s-vote').classList.contains('on')&&myStudentId) buildThumbStrip();
     if(revealed) renderResultRight();
+    document.getElementById('rStatPosters').textContent=posters.length;
   });
-  // 투표 데이터
-  onValue(ref(db,'votes'), snap=>{
+
+  unsubVotes=onValue(ref(db,votePath()),snap=>{
     votes=snap.val()||{};
     const n=Object.keys(votes).length;
     document.getElementById('voterCountBadge').textContent=`참여자 ${n}명`;
@@ -552,7 +589,7 @@ function startListeners(){
 }
 
 // ── 교수자 인증 ───────────────────────────────────────
-window.tryAdminTab = function(btn){
+window.tryAdminTab=function(btn){
   if(adminAuthed){switchTab('admin',btn);return;}
   document.getElementById('pwInput').value='';
   document.getElementById('pwErr').textContent='';
@@ -560,7 +597,7 @@ window.tryAdminTab = function(btn){
   setTimeout(()=>document.getElementById('pwInput').focus(),100);
   window._pendingAdminBtn=btn;
 };
-window.checkPw = function(){
+window.checkPw=function(){
   if(document.getElementById('pwInput').value===ADMIN_PW){
     adminAuthed=true;
     document.getElementById('pwOverlay').style.display='none';
@@ -572,58 +609,62 @@ window.checkPw = function(){
   }
 };
 
-// ── 파일 업로드 ───────────────────────────────────────
-window.handleFiles = async function(files){
+// ── 파일 업로드 (파일명 학번 자동인식) ────────────────
+window.handleFiles=async function(files){
   if(!db||!storage){alert('Firebase가 연결되지 않았어요');return;}
   const arr=Array.from(files);
-  const progress=document.getElementById('uploadProgress');
+  const prog=document.getElementById('uploadProgress');
   const bar=document.getElementById('uploadBar');
   const txt=document.getElementById('uploadProgressText');
-  progress.style.display='block';
+  prog.style.display='block';
+  const order=posters.length;
   for(let i=0;i<arr.length;i++){
     const f=arr[i];
     txt.textContent=`업로드 중... ${i+1}/${arr.length} (${f.name})`;
     bar.style.width=Math.round((i/arr.length)*100)+'%';
     try{
-      const id=Date.now()+'_'+i;
-      const storageRef=sref(storage,`posters/${id}_${f.name}`);
+      const ts=Date.now()+'_'+i;
+      const path=`session${curSession}/${ts}_${f.name}`;
+      const storageRef=sref(storage,path);
       await uploadBytes(storageRef,f);
       const url=await getDownloadURL(storageRef);
-      const newId=posters.length+1;
-      const poster={id:newId, name:f.name, url, storagePath:`posters/${id}_${f.name}`, sid:''};
-      await push(ref(db,'session/posters'),poster);
+      // 파일명에서 학번 자동 추출 (숫자만으로 이루어진 파일명)
+      const nameWithoutExt=f.name.replace(/\.[^/.]+$/,'');
+      const autoSid=/^\d{7,12}$/.test(nameWithoutExt)?nameWithoutExt:'';
+      const poster={
+        id:order+i+1,
+        order:order+i,
+        name:f.name,
+        url,
+        storagePath:path,
+        sid:autoSid
+      };
+      await push(ref(db,sessionPath('posters')),poster);
     }catch(e){console.error('업로드 실패',f.name,e);}
   }
   bar.style.width='100%';
   txt.textContent='업로드 완료!';
-  setTimeout(()=>{progress.style.display='none';bar.style.width='0%';},2000);
+  setTimeout(()=>{prog.style.display='none';bar.style.width='0%';},2000);
   document.getElementById('fileInput').value='';
 };
 
-window.removePoster = async function(posterId, storagePath){
+window.removePoster=async function(posterId,storagePath){
   if(!confirm('이 작품을 삭제할까요?'))return;
   try{
     if(storagePath) await deleteObject(sref(storage,storagePath));
-    // DB에서 해당 포스터 찾아 삭제
-    const snap=await get(ref(db,'session/posters'));
+    const snap=await get(ref(db,sessionPath('posters')));
     const data=snap.val()||{};
     for(const[key,val] of Object.entries(data)){
-      if(val.id===posterId){
-        await remove(ref(db,`session/posters/${key}`));
-        break;
-      }
+      if(val.id===posterId){await remove(ref(db,`${sessionPath('posters')}/${key}`));break;}
     }
   }catch(e){alert('삭제 실패: '+e.message);}
 };
 
-window.updateSid = async function(posterId, sid){
-  const snap=await get(ref(db,'session/posters'));
+window.updateSid=async function(posterId,sid){
+  const snap=await get(ref(db,sessionPath('posters')));
   const data=snap.val()||{};
   for(const[key,val] of Object.entries(data)){
-    if(val.id===posterId){
-      await set(ref(db,`session/posters/${key}/sid`),sid);
-      break;
-    }
+    if(val.id===posterId){await set(ref(db,`${sessionPath('posters')}/${key}/sid`),sid);break;}
   }
 };
 
@@ -633,35 +674,47 @@ function renderPreviews(){
       <img src="${p.url||''}" alt="작품${p.id}">
       <div class="pi-overlay">
         <div class="pi-num">작품 ${String(p.id).padStart(2,'0')}</div>
-        <input class="pi-sid-input" placeholder="학번 입력" value="${p.sid||''}"
-          onchange="updateSid(${p.id},this.value.trim())" title="학번 입력">
+        <div class="pi-sid">${p.sid?'학번: '+p.sid:'학번 미입력'}</div>
       </div>
       <button class="pi-del" onclick="removePoster(${p.id},'${p.storagePath||''}')">✕</button>
     </div>`).join('');
-  document.getElementById('rStatPosters').textContent=posters.length;
 }
 
 // ── 투표 제어 ──────────────────────────────────────────
-window.toggleVote = async function(){
+window.toggleVote=async function(){
   if(!db){alert('Firebase가 연결되지 않았어요');return;}
   if(!voteOpen&&posters.length===0){alert('포스터를 먼저 업로드하세요');return;}
-  await set(ref(db,'session/state'),{voteOpen:!voteOpen,revealed});
+  await set(ref(db,sessionPath('state')),{voteOpen:!voteOpen,revealed});
+};
+window.revealResults=async function(){
+  if(!db)return;
+  await set(ref(db,sessionPath('state')),{voteOpen:false,revealed:true});
 };
 
-window.revealResults = async function(){
+// 투표만 초기화 (이미지·학번 유지)
+window.resetVotesOnly=async function(){
+  if(!confirm('투표 데이터만 초기화할까요?\n이미지와 학번은 유지돼요.'))return;
   if(!db)return;
-  await set(ref(db,'session/state'),{voteOpen:false,revealed:true});
-};
-
-window.resetAll = async function(){
-  if(!confirm('모든 데이터를 초기화할까요?\n(Firebase Storage 이미지는 수동 삭제 필요)'))return;
-  if(!db)return;
-  await remove(ref(db,'session'));
-  await remove(ref(db,'votes'));
-  posters=[];votes={};voteOpen=false;revealed=false;
+  await remove(ref(db,votePath()));
+  await set(ref(db,sessionPath('state')),{voteOpen:false,revealed:false});
+  votes={};voteOpen=false;revealed=false;myStudentId='';
   slots=[{posterId:null,comment:''},{posterId:null,comment:''},{posterId:null,comment:''}];
-  myStudentId='';
+  refreshVoteTab();updateAdminUI();
+  document.getElementById('resultLocked').style.display='flex';
+  document.getElementById('resultOpen').style.display='none';
+};
+
+// 전체 초기화
+window.resetAll=async function(){
+  if(!confirm('모든 데이터를 초기화할까요?\n이미지, 학번, 투표 데이터 모두 삭제돼요.'))return;
+  if(!db)return;
+  await remove(ref(db,`session${curSession}`));
+  await remove(ref(db,votePath()));
+  posters=[];votes={};voteOpen=false;revealed=false;myStudentId='';
+  slots=[{posterId:null,comment:''},{posterId:null,comment:''},{posterId:null,comment:''}];
   renderPreviews();updateAdminUI();refreshVoteTab();
+  document.getElementById('resultLocked').style.display='flex';
+  document.getElementById('resultOpen').style.display='none';
 };
 
 function updateAdminUI(){
@@ -686,15 +739,14 @@ function updateAdminUI(){
     pill.className='status-pill pill-wait';dot.style.background='var(--text3)';txt.textContent='대기 중';
     document.getElementById('revealBtn').style.display='none';
   }
+  renderAdminResult();
 }
 
-// ── 교수자 결과 테이블 ─────────────────────────────────
 function renderAdminResult(){
   const scores=getScores();
   const tbody=document.getElementById('adminResultBody');
   if(!scores.length||!Object.keys(votes).length){
-    tbody.innerHTML='<tr><td colspan="5" style="text-align:center;color:var(--text3);padding:16px">투표 데이터가 없어요</td></tr>';
-    return;
+    tbody.innerHTML='<tr><td colspan="5" style="text-align:center;color:var(--text3);padding:16px">투표 데이터가 없어요</td></tr>';return;
   }
   tbody.innerHTML=scores.map(s=>{
     const p=posters.find(x=>x.id===s.id);
@@ -702,34 +754,25 @@ function renderAdminResult(){
     const sid=p?.sid||'—';
     const voters=[],comments=[];
     Object.entries(votes).forEach(([vsid,vlist])=>{
-      (vlist||[]).forEach(v=>{
-        if(v&&v.posterId===s.id){voters.push(vsid);if(v.comment)comments.push(`"${v.comment}" — ${vsid}`);}
-      });
+      (vlist||[]).forEach(v=>{if(v&&v.posterId===s.id){voters.push(vsid);if(v.comment)comments.push(`"${v.comment}" — ${vsid}`);}});
     });
-    return `<tr>
-      <td style="font-weight:600;white-space:nowrap">${label}</td>
-      <td style="font-size:11px;color:var(--text2)">${sid}</td>
-      <td style="font-weight:700;color:var(--gold);text-align:center">${s.votes}</td>
-      <td style="font-size:11px;color:var(--text2)">${voters.join(', ')||'—'}</td>
-      <td style="font-size:11px;color:var(--text2);max-width:200px;word-break:break-all">${comments.join('<br>')||'—'}</td>
-    </tr>`;
+    return `<tr><td style="font-weight:600;white-space:nowrap">${label}</td><td style="font-size:11px;color:var(--text2)">${sid}</td><td style="font-weight:700;color:var(--gold);text-align:center">${s.votes}</td><td style="font-size:11px;color:var(--text2)">${voters.join(', ')||'—'}</td><td style="font-size:11px;color:var(--text2);max-width:180px;word-break:break-all">${comments.join('<br>')||'—'}</td></tr>`;
   }).join('');
 }
 
-// ── 다운로드 ──────────────────────────────────────────
-window.downloadResult = function(fmt){
+window.downloadResult=function(fmt){
   const scores=getScores();
   const date=new Date().toLocaleDateString('ko-KR');
+  const sessionLabel=curSession===1?'오전반':'오후반';
   let c='';
   if(fmt==='md'){
-    c=`# 포스터 동료평가 결과\n\n생성일: ${date}  \n출품작: ${posters.length}개 | 참여자: ${Object.keys(votes).length}명\n\n---\n\n## 득표 순위\n\n| 순위 | 작품 | 학번 | 득표 | 선택한 학생 |\n|---|---|---|---|---|\n`;
+    c=`# 포스터 동료평가 결과 (${sessionLabel})\n\n생성일: ${date}  \n출품작: ${posters.length}개 | 참여자: ${Object.keys(votes).length}명\n\n---\n\n## 득표 순위\n\n| 순위 | 작품 | 학번 | 득표 | 선택한 학생 |\n|---|---|---|---|---|\n`;
     scores.forEach((s,i)=>{
       const p=posters.find(x=>x.id===s.id);
       const label=p?(p.sid||`작품 ${String(p.id).padStart(2,'0')}`):s.id;
-      const sid=p?.sid||'—';
       const voters=[];
       Object.entries(votes).forEach(([vsid,vl])=>{(vl||[]).forEach(v=>{if(v&&v.posterId===s.id)voters.push(vsid);});});
-      c+=`| ${['🥇','🥈','🥉'][i]||i+1+'위'} | ${label} | ${sid} | ${s.votes}표 | ${voters.join(', ')||'—'} |\n`;
+      c+=`| ${['🥇','🥈','🥉'][i]||i+1+'위'} | ${label} | ${p?.sid||'—'} | ${s.votes}표 | ${voters.join(', ')||'—'} |\n`;
     });
     c+='\n---\n\n## 코멘트 모음\n\n';
     scores.forEach(s=>{
@@ -739,31 +782,30 @@ window.downloadResult = function(fmt){
       if(cmts.length){c+=`### ${label}\n\n`;cmts.forEach(cm=>c+=`- ${cm}\n`);c+='\n';}
     });
   } else {
-    c=`포스터 동료평가 결과\n생성일: ${date}\n출품작: ${posters.length}개 | 참여자: ${Object.keys(votes).length}명\n\n${'='.repeat(50)}\n\n`;
+    c=`포스터 동료평가 결과 (${sessionLabel})\n생성일: ${date}\n출품작: ${posters.length}개 | 참여자: ${Object.keys(votes).length}명\n\n${'='.repeat(50)}\n\n`;
     scores.forEach((s,i)=>{
       const p=posters.find(x=>x.id===s.id);
       const label=p?(p.sid||`작품 ${String(p.id).padStart(2,'0')}`):s.id;
       const voters=[];
       Object.entries(votes).forEach(([vsid,vl])=>{(vl||[]).forEach(v=>{if(v&&v.posterId===s.id)voters.push(vsid);});});
       c+=`${i+1}위  ${label}  ${s.votes}표\n     학번: ${p?.sid||'—'}\n     선택: ${voters.join(', ')||'없음'}\n`;
-      getCommentsFor(s.id).forEach(cm=>c+=`     코멘트: ${cm}\n`);
-      c+='\n';
+      getCommentsFor(s.id).forEach(cm=>c+=`     코멘트: ${cm}\n`);c+='\n';
     });
   }
   const blob=new Blob([c],{type:'text/plain;charset=utf-8'});
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);
-  a.download=`포스터평가결과_${date.replace(/\./g,'')}.${fmt==='md'?'md':'txt'}`;a.click();
+  a.download=`포스터평가_${sessionLabel}_${date.replace(/\./g,'')}.${fmt==='md'?'md':'txt'}`;a.click();
 };
 
 // ── 탭 전환 ───────────────────────────────────────────
-window.switchTab = function(id,btn){
+window.switchTab=function(id,btn){
   document.querySelectorAll('.ntab').forEach(b=>b.classList.remove('on'));
   btn.classList.add('on');
   document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));
   document.getElementById('s-'+id).classList.add('on');
   if(id==='vote') refreshVoteTab();
   if(id==='result') refreshResultTab();
-  if(id==='admin') renderAdminResult();
+  if(id==='admin'){renderAdminResult();updateSessionBanner();}
 };
 
 // ── 투표 탭 ───────────────────────────────────────────
@@ -780,7 +822,7 @@ function show(id){
   el.style.display=(id==='voteMain')?'block':'flex';
   if(id==='voteMain')el.style.height='100%';
 }
-window.enterVote = function(){
+window.enterVote=function(){
   const sid=document.getElementById('studentIdInput').value.trim();
   if(!sid){alert('학번을 입력하세요');return;}
   myStudentId=sid;
@@ -788,29 +830,23 @@ window.enterVote = function(){
   hide('voteLogin');show('voteMain');renderVoteMain();
 };
 
-// ── 투표 메인 ─────────────────────────────────────────
 function renderVoteMain(){
   curPosterIdx=0;
   document.getElementById('totalNum').textContent=posters.length;
   buildThumbStrip();renderPosterView();renderAllSlots();
 }
-
 function thumbLabel(p){return p.sid?p.sid.slice(-4):String(p.id).padStart(2,'0');}
-
 function buildThumbStrip(){
   const strip=document.getElementById('thumbStrip');if(!strip)return;
   strip.innerHTML=posters.map((p,i)=>{
     const isPicked=slots.some(s=>s.posterId===p.id);
     const isCur=i===curPosterIdx;
     let cls='th'+(isCur?' cur':'')+(isPicked?' picked':'');
-    return `<div class="${cls}" id="th-${i}" onclick="jumpPoster(${i})">
-      ${p.url?`<img src="${p.url}" alt=""><div class="th-label">${thumbLabel(p)}</div>`:`<div class="th-no-img">${thumbLabel(p)}</div>`}
-    </div>`;
+    return `<div class="${cls}" id="th-${i}" onclick="jumpPoster(${i})">${p.url?`<img src="${p.url}" alt=""><div class="th-label">${thumbLabel(p)}</div>`:`<div class="th-no-img">${thumbLabel(p)}</div>`}</div>`;
   }).join('');
   const cur=document.getElementById('th-'+curPosterIdx);
   if(cur)cur.scrollIntoView({block:'nearest',behavior:'smooth'});
 }
-
 function renderPosterView(){
   const p=posters[curPosterIdx];if(!p)return;
   const isMine=p.sid&&p.sid===myStudentId;
@@ -827,10 +863,9 @@ function renderPosterView(){
     if(i<posters.length)th.className='th'+(i===curPosterIdx?' cur':'')+(slots.some(s=>s.posterId===posters[i].id)?' picked':'');
   });
 }
-window.movePoster = function(d){curPosterIdx=Math.max(0,Math.min(posters.length-1,curPosterIdx+d));renderPosterView();}
-window.jumpPoster = function(i){curPosterIdx=i;renderPosterView();}
+window.movePoster=function(d){curPosterIdx=Math.max(0,Math.min(posters.length-1,curPosterIdx+d));renderPosterView();}
+window.jumpPoster=function(i){curPosterIdx=i;renderPosterView();}
 
-// ── 슬롯 ──────────────────────────────────────────────
 function renderAllSlots(){
   for(let i=0;i<3;i++)renderSlot(i);
   const filled=slots.filter(s=>s.posterId).length;
@@ -850,8 +885,7 @@ function renderSlot(i){
     const p=posters.find(x=>x.id===sl.posterId);
     card.className='slot-card active';
     numEl.style.cssText='background:var(--gold);border-color:var(--gold);color:#000';
-    title.textContent=p?posterLabel(p)+' 선택됨':'작품 선택됨';
-    title.style.color='var(--gold)';
+    title.textContent=p?posterLabel(p)+' 선택됨':'작품 선택됨';title.style.color='var(--gold)';
     sub.textContent=sl.comment||'코멘트 없음';sub.style.color='rgba(201,168,76,.5)';
     del.style.display='flex';pickBtn.style.display='none';
     if(ta)ta.value=sl.comment||'';
@@ -859,11 +893,10 @@ function renderSlot(i){
     card.className='slot-card';numEl.style.cssText='';
     title.textContent='선택 '+(i+1);title.style.color='';
     sub.textContent='비어 있음';sub.style.color='';
-    del.style.display='none';pickBtn.style.display='flex';
-    if(ta)ta.value='';
+    del.style.display='none';pickBtn.style.display='flex';if(ta)ta.value='';
   }
 }
-window.pickCurrent = function(slotIdx){
+window.pickCurrent=function(slotIdx){
   const p=posters[curPosterIdx];if(!p){alert('포스터가 없어요');return;}
   if(p.sid&&p.sid===myStudentId){alert('자신의 작품은 선택할 수 없어요');return;}
   if(slots.some((s,si)=>s.posterId===p.id&&si!==slotIdx)){alert('이미 다른 슬롯에 선택한 작품이에요');return;}
@@ -873,22 +906,19 @@ window.pickCurrent = function(slotIdx){
     if(empty<0){alert('이미 3개를 선택했어요');return;}
     target=empty;
   }
-  slots[target].posterId=p.id;
-  renderAllSlots();buildThumbStrip();
+  slots[target].posterId=p.id;renderAllSlots();buildThumbStrip();
 };
-window.removeSlot = function(i){slots[i]={posterId:null,comment:''};renderAllSlots();buildThumbStrip();};
-window.saveComment = function(i,val){
+window.removeSlot=function(i){slots[i]={posterId:null,comment:''};renderAllSlots();buildThumbStrip();};
+window.saveComment=function(i,val){
   slots[i].comment=val;
   const sub=document.getElementById('slot-sub-'+i);
   if(sub&&slots[i].posterId)sub.textContent=val||'코멘트 없음';
 };
-
-window.submitVote = async function(){
+window.submitVote=async function(){
   if(!db){alert('Firebase가 연결되지 않았어요');return;}
   const filled=slots.filter(s=>s.posterId);
   if(filled.length<1){alert('최소 1개 이상 선택해주세요');return;}
-  const voteData=slots.map(s=>({posterId:s.posterId,comment:s.comment}));
-  await set(ref(db,`votes/${myStudentId}`),voteData);
+  await set(ref(db,`${votePath()}/${myStudentId}`),slots.map(s=>({posterId:s.posterId,comment:s.comment})));
   document.getElementById('picksSummary').innerHTML=filled.map(s=>{
     const p=posters.find(x=>x.id===s.posterId);
     const lbl=p?(p.sid||`작품 ${String(p.id).padStart(2,'0')}`):s.posterId;
@@ -899,11 +929,7 @@ window.submitVote = async function(){
 
 // ── 결과 ──────────────────────────────────────────────
 function refreshResultTab(){
-  if(!revealed){
-    document.getElementById('resultLocked').style.display='flex';
-    document.getElementById('resultOpen').style.display='none';
-    return;
-  }
+  if(!revealed){document.getElementById('resultLocked').style.display='flex';document.getElementById('resultOpen').style.display='none';return;}
   document.getElementById('resultLocked').style.display='none';
   document.getElementById('resultOpen').style.display='block';
   document.getElementById('rStatPosters').textContent=posters.length;
@@ -912,7 +938,7 @@ function refreshResultTab(){
   if(rb)rb.style.display=(curResultMode==='rank')?'flex':'none';
   selResult(curResultMode,document.getElementById('rb-'+curResultMode));
 }
-window.selResult = function(mode,btn){
+window.selResult=function(mode,btn){
   curResultMode=mode;curRankIdx=0;
   document.querySelectorAll('.rb').forEach(b=>b.classList.remove('on'));
   if(btn)btn.classList.add('on');
@@ -920,7 +946,6 @@ window.selResult = function(mode,btn){
   if(rb)rb.style.display=(mode==='rank')?'flex':'none';
   renderResultRight();
 };
-
 function getScores(){
   const sc={};
   posters.forEach(p=>sc[p.id]=0);
@@ -932,11 +957,7 @@ function getCommentsFor(pid){
   Object.values(votes).forEach(vlist=>{(vlist||[]).forEach(v=>{if(v&&v.posterId===pid&&v.comment)out.push(v.comment);});});
   return out;
 }
-function posterLabel(p){
-  if(!p)return '—';
-  return p.sid?p.sid:`작품 ${String(p.id).padStart(2,'0')}`;
-}
-
+function posterLabel(p){if(!p)return '—';return p.sid?p.sid:`작품 ${String(p.id).padStart(2,'0')}`;}
 function renderResultRight(){
   const scores=getScores();
   const medals=['🥇','🥈','🥉'];
@@ -945,35 +966,25 @@ function renderResultRight(){
   if(!imgWrap||!overlay)return;
   const noImg=`<div class="r-img-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg><span>이미지 없음</span></div>`;
   if(curResultMode==='total'){
-    const top=scores[0];
-    const p=top?posters.find(x=>x.id===top.id):null;
+    const top=scores[0];const p=top?posters.find(x=>x.id===top.id):null;
     imgWrap.innerHTML=p&&p.url?`<img src="${p.url}" alt="">`:noImg;
     overlay.className='total-overlay';overlay.style.display='flex';
-    overlay.innerHTML=`
-      <div class="total-trophy">🏆</div>
-      <div class="total-work">${posterLabel(p)}</div>
-      <div class="total-desc">전체 최다 득표 · ${Object.keys(votes).length}명 참여</div>
-      <div class="total-badge">★ ${top?top.votes:0}표</div>`;
-    const rb=document.getElementById('rankBtns');if(rb)rb.style.display='none';
-    return;
+    overlay.innerHTML=`<div class="total-trophy">🏆</div><div class="total-work">${posterLabel(p)}</div><div class="total-desc">전체 최다 득표 · ${Object.keys(votes).length}명 참여</div><div class="total-badge">★ ${top?top.votes:0}표</div>`;
+    const rb=document.getElementById('rankBtns');if(rb)rb.style.display='none';return;
   }
   const rb=document.getElementById('rankBtns');if(rb)rb.style.display='flex';
   [0,1,2].forEach(i=>{const b=document.getElementById('rsw-'+i);if(b)b.className='rsw'+(i===curRankIdx?' on':'');});
   const top3=scores.slice(0,3);
-  const item=top3[curRankIdx];
-  const p=item?posters.find(x=>x.id===item.id):null;
+  const item=top3[curRankIdx];const p=item?posters.find(x=>x.id===item.id):null;
   const comments=item?getCommentsFor(item.id):[];
   imgWrap.innerHTML=p&&p.url?`<img src="${p.url}" alt="">`:noImg;
   overlay.className='r-overlay';overlay.style.display='flex';
-  overlay.innerHTML=`
-    <div class="r-medal-big">${medals[curRankIdx]||''}</div>
-    <div class="r-work-name">${item?posterLabel(p):'—'}</div>
-    <div class="vbadge">★ ${item?item.votes:0}표</div>
-    ${comments.length?`<div class="r-comments">${comments.slice(0,3).map(c=>`<div class="comment-bubble"><p>${c}</p></div>`).join('')}</div>`:''}`;
+  overlay.innerHTML=`<div class="r-medal-big">${medals[curRankIdx]||''}</div><div class="r-work-name">${item?posterLabel(p):'—'}</div><div class="vbadge">★ ${item?item.votes:0}표</div>${comments.length?`<div class="r-comments">${comments.slice(0,3).map(c=>`<div class="comment-bubble"><p>${c}</p></div>`).join('')}</div>`:''}`;
 }
-window.selRank = function(i){curRankIdx=i;renderResultRight();};
+window.selRank=function(i){curRankIdx=i;renderResultRight();};
 
 // ── 초기 로드 ─────────────────────────────────────────
+updateSessionBanner();
 const saved=localStorage.getItem('fbCfg');
 if(saved){
   try{
