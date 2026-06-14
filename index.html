@@ -482,8 +482,9 @@ const ADMIN_PW='1120';
 // 현재 세션: 1=오전, 2=오후 (Firebase 경로 분리)
 let curSession=1;
 
-function sessionPath(sub){ return `session${curSession}/${sub}`; }
-function votePath(){ return `votes${curSession}`; }
+// session1 = 기존 'session' 경로 (오전반), session2 = 'session_2' (오후반)
+function sessionPath(sub){ return curSession===1?`session/${sub}`:`session_2/${sub}`; }
+function votePath(){ return curSession===1?'votes':'votes_2'; }
 
 // ── Firebase ──────────────────────────────────────────
 window.initFirebase = async function(){
@@ -539,10 +540,10 @@ function updateSessionBanner(){
   const txt=document.getElementById('uploadBannerText');
   if(curSession===1){
     banner.className='session-banner s1-banner';
-    txt.textContent='📘 현재 세션: 오전반 (session1)';
+    txt.textContent='📘 현재 세션: 오전반 (기존 데이터 유지)';
   } else {
     banner.className='session-banner s2-banner';
-    txt.textContent='📙 현재 세션: 오후반 (session2)';
+    txt.textContent='📙 현재 세션: 오후반 (session_2)';
   }
 }
 
@@ -624,7 +625,7 @@ window.handleFiles=async function(files){
     bar.style.width=Math.round((i/arr.length)*100)+'%';
     try{
       const ts=Date.now()+'_'+i;
-      const path=`session${curSession}/${ts}_${f.name}`;
+      const path=`${curSession===1?'session':'session_2'}/${ts}_${f.name}`;
       const storageRef=sref(storage,path);
       await uploadBytes(storageRef,f);
       const url=await getDownloadURL(storageRef);
@@ -708,7 +709,7 @@ window.resetVotesOnly=async function(){
 window.resetAll=async function(){
   if(!confirm('모든 데이터를 초기화할까요?\n이미지, 학번, 투표 데이터 모두 삭제돼요.'))return;
   if(!db)return;
-  await remove(ref(db,`session${curSession}`));
+  await remove(ref(db,curSession===1?'session':'session_2'));
   await remove(ref(db,votePath()));
   posters=[];votes={};voteOpen=false;revealed=false;myStudentId='';
   slots=[{posterId:null,comment:''},{posterId:null,comment:''},{posterId:null,comment:''}];
